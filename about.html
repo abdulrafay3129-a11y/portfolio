@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About | Abdul Rafay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root{
+    --bg:#0b0f19;
+    --card:#111827;
+    --accent:#6366f1;
+    --text:#f9fafb;
+    --dim:#9ca3af;
+    --border:#1f2937;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Urbanist',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 10%;
+    background:rgba(11,15,25,0.85);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:900;
+}
+.logo span{color:var(--accent)}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dim);
+    margin-left:25px;
+    font-weight:600;
+    transition:0.3s;
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* CONTAINER */
+.container{
+    padding:130px 10% 80px;
+}
+
+/* HERO */
+.hero{
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:60px;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:60px;
+    font-weight:900;
+    line-height:1.1;
+}
+
+.hero h1 span{
+    color:var(--accent);
+}
+
+.hero p{
+    color:var(--dim);
+    margin-top:18px;
+    font-size:17px;
+    line-height:1.9;
+}
+
+/* IMAGE */
+.img-box{
+    background:linear-gradient(145deg,#111827,#0b0f19);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:12px;
+    height:420px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+.img-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:14px;
+}
+
+/* TAGS */
+.tags{
+    margin-top:20px;
+}
+.tag{
+    display:inline-block;
+    padding:6px 12px;
+    background:#0f172a;
+    border:1px solid var(--border);
+    color:var(--accent);
+    border-radius:8px;
+    font-size:12px;
+    margin-right:8px;
+    margin-top:8px;
+}
+
+/* SECTION TITLE */
+.section-title{
+    margin-top:90px;
+    font-size:38px;
+    font-weight:900;
+    color:var(--accent);
+    text-align:center;
+}
+
+/* PROJECT */
+.project{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:30px;
+    background:linear-gradient(145deg,#111827,#0b0f19);
+    border:1px solid var(--border);
+    padding:25px;
+    border-radius:18px;
+    transition:0.3s;
+}
+
+.project:hover{
+    transform:translateY(-6px);
+    border-color:var(--accent);
+    box-shadow:0 20px 50px rgba(99,102,241,0.15);
+}
+
+.project img{
+    width:100%;
+    height:280px;
+    object-fit:contain;
+    border-radius:12px;
+}
+
+.project h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.project p{
+    color:var(--dim);
+    line-height:1.8;
+}
+
+/* IMPROVING SECTION (NEW UPGRADE 🔥) */
+.highlight{
+    margin-top:80px;
+    padding:45px;
+    border-radius:22px;
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,#111827,#0b0f19);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.highlight::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:var(--accent);
+    filter:blur(120px);
+    opacity:0.15;
+    top:-80px;
+    left:-80px;
+}
+
+.highlight h2{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.highlight p{
+    color:var(--dim);
+    line-height:1.9;
+}
+
+/* ROADMAP */
+.roadmap{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.step{
+    background:#0f172a;
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.step:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+}
+
+.step i{
+    color:var(--accent);
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.step h4{
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.step p{
+    font-size:13px;
+    color:var(--dim);
+    line-height:1.6;
+}
+
+/* FOOTER */
+footer{
+    margin-top:80px;
+    text-align:center;
+    padding:50px;
+    border-top:1px solid var(--border);
+    background:#0b0f19;
+}
+
+footer h3{
+    font-size:22px;
+}
+
+footer p{
+    color:var(--dim);
+    margin-top:5px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .project{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .img-box{
+        height:340px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">AR<span>.</span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.php">Contact</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<!-- HERO -->
+<section class="hero">
+
+<div>
+<h1>Abdul Rafay <span>Backend Developer</span></h1>
+
+<p>
+I am a passionate backend developer from Pakistan focused on building real-world scalable systems using PHP and MySQL.
+</p>
+
+<p>
+My journey started from basic HTML and evolved into structured backend development where I now design full systems with clean architecture and performance optimization.
+</p>
+
+<p>
+I don’t just build websites — I build complete systems that solve real problems.
+</p>
+
+<div class="tags">
+<span class="tag">PHP</span>
+<span class="tag">MySQL</span>
+<span class="tag">Backend Systems</span>
+<span class="tag">API Thinking</span>
+</div>
+
+</div>
+
+<div class="img-box">
+<img src="3.jfif" alt="profile">
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+<h2 class="section-title">My Core Work</h2>
+
+<div class="project">
+<img src="cafe.png">
+<div>
+<h3>The Urban Cafe</h3>
+<p>
+A modern business website designed with strong branding principles, smooth UI flow, and real-world restaurant experience simulation.
+</p>
+</div>
+</div>
+
+<div class="project">
+<img src="madrasah.png">
+<div>
+<h3>Madrasah Management System</h3>
+<p>
+A complete digital transformation system replacing manual registers with structured database management for students, donors, and administration.
+</p>
+</div>
+</div>
+
+<div class="project">
+<img src="itech.png">
+<div>
+<h3>iTech Institute Portal</h3>
+<p>
+A professional institute platform designed to manage courses, students, and institutional branding with clean UI and structured layout.
+</p>
+</div>
+</div>
+
+<!-- IMPROVING SECTION -->
+<div class="highlight">
+
+<h2>Always Improving — My Developer Journey</h2>
+
+<p>
+I am continuously upgrading my skills to become a professional backend architect and full-stack developer.
+</p>
+
+<div class="roadmap">
+
+<div class="step">
+<i class="fas fa-code"></i>
+<h4>Advanced PHP</h4>
+<p>Improving OOP, security, and scalable backend architecture.</p>
+</div>
+
+<div class="step">
+<i class="fas fa-database"></i>
+<h4>Database Mastery</h4>
+<p>Learning advanced MySQL optimization and relational design.</p>
+</div>
+
+<div class="step">
+<i class="fas fa-network-wired"></i>
+<h4>API Development</h4>
+<p>Building REST APIs for modern web applications.</p>
+</div>
+
+<div class="step">
+<i class="fas fa-rocket"></i>
+<h4>Future Stack</h4>
+<p>Moving toward Laravel, Node.js & full-stack engineering.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h3>Abdul Rafay</h3>
+<p>Backend Developer • PHP • MySQL • System Design</p>
+<p>Building scalable real-world applications</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

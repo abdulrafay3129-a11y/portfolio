@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rafay | Backend Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f1a;
+            --card-bg: #161b2a;
+            --text-color: #ffffff;
+            --accent-color: #4f46e5;
+            --secondary-text: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar Style */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; color: var(--accent-color); }
+
+        /* Hero Section */
+        .hero { padding: 100px 0; display: flex; align-items: center; gap: 50px; }
+        .hero-text { flex: 1; }
+        .hero-image { flex: 1; text-align: center; }
+        .hero-image img { 
+            width: 300px; height: 300px; border-radius: 50%; 
+            border: 5px solid var(--accent-color); object-fit: cover;
+        }
+
+        h1 { font-size: 48px; margin-bottom: 10px; }
+        .subtitle { color: var(--accent-color); font-size: 20px; font-weight: 600; }
+
+        /* Projects Section */
+        .section-title { font-size: 32px; margin-bottom: 40px; text-align: center; }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+            border: 1px solid #1e293b;
+        }
+        .project-card:hover { transform: translateY(-10px); border-color: var(--accent-color); }
+
+        .tech-tags { margin-top: 20px; }
+        .tag {
+            background: #1e293b; color: var(--accent-color);
+            padding: 5px 12px; border-radius: 20px; font-size: 12px;
+            margin-right: 5px; display: inline-block; margin-bottom: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--accent-color); color: white;
+            padding: 12px 25px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; display: inline-block; margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding: 50px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">AR.</div>
+        <div class="nav-links">
+            <a href="#about" style="color: white; margin-left: 20px; text-decoration: none;">About</a>
+            <a href="#projects" style="color: white; margin-left: 20px; text-decoration: none;">Projects</a>
+            <a href="#contact" style="color: white; margin-left: 20px; text-decoration: none;">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 0;">Hey, I'm</p>
+            <h1>Abdul Rafay</h1>
+            <p class="subtitle">Backend Developer & Problem Solver</p>
+            <p style="color: var(--secondary-text);">
+                I specialize in building secure, scalable web applications with <strong>PHP and MySQL</strong>. 
+                Passionate about system architecture, automated workflows, and database optimization.
+            </p>
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+        <div class="hero-image">
+            <img src="3.jfif" alt="Abdul Rafay">
+        </div>
+    </section>
+
+    <section id="projects" style="padding: 80px 0;">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <h3>Enterprise IMS Platform</h3>
+                <p style="color: var(--secondary-text);">
+                    A comprehensive Institute Management System consisting of 50+ files. 
+                    Handles automated fee management, student records, and role-based access.
+                </p>
+                <div class="tech-tags">
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">OOP</span>
+                    <span class="tag">AJAX</span>
+                    <span class="tag">Database Design</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Secure Distribution Portal</h3>
+                <p style="color: var(--secondary-text);">
+                    A web platform for secure data distribution and user authentication workflows. 
+                    Focused on data integrity and high-performance querying.
+                </p>
+                <div class="tech-tags">
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">Security</span>
+                    <span class="tag">Session Management</span>
+                </div>
+            </div>
+
+            <div class="project-card" style="border-style: dashed;">
+                <h3>System Audit & Bug Fixing</h3>
+                <p style="color: var(--secondary-text);">
+                    Experience in auditing full-stack applications for security vulnerabilities 
+                    and performance bottlenecks using AI-assisted diagnostic tools.
+                </p>
+                <div class="tech-tags">
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Debugging</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

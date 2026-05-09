@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Projects | Abdul Rafay</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root{
+    --bg:#0b0f19;
+    --card:#111827;
+    --accent:#6366f1;
+    --text:#f9fafb;
+    --dim:#9ca3af;
+    --border:#1f2937;
+    --soft:#0f172a;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Urbanist',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(11,15,25,0.9);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:900;
+}
+
+.logo span{ color:var(--accent); }
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dim);
+    margin-left:25px;
+    font-weight:600;
+}
+
+.nav-links a:hover{ color:var(--accent); }
+
+/* CONTAINER */
+.container{
+    padding:140px 10% 80px;
+}
+
+.section-tag{
+    text-align:center;
+    display:block;
+    color:var(--accent);
+    font-weight:800;
+    letter-spacing:2px;
+    font-size:13px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:48px;
+    margin:10px 0 60px;
+}
+
+/* CARD */
+.project-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    margin-bottom:25px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 30px;
+    cursor:pointer;
+}
+
+.card-title{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.card-title i{
+    background:var(--soft);
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    color:var(--accent);
+}
+
+.card-title h3{
+    font-size:22px;
+    font-weight:800;
+}
+
+.arrow{ transition:0.3s; }
+
+.project-card.active .arrow{
+    transform:rotate(180deg);
+    color:var(--accent);
+}
+
+/* DETAILS */
+.card-detail{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.6s ease;
+    background:#0f172a;
+}
+
+.project-card.active .card-detail{
+    max-height:4000px;
+}
+
+.detail-content{ padding:30px; }
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:30px;
+}
+
+/* IMAGE */
+.img-box{
+    background:#0b0f19;
+    border:1px solid var(--border);
+    border-radius:15px;
+    height:300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px;
+}
+
+.img-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* TEXT */
+.point{
+    color:var(--accent);
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-top:18px;
+    display:block;
+}
+
+.text{
+    color:var(--dim);
+    font-size:14px;
+    margin-top:6px;
+    line-height:1.9;
+}
+
+/* TAGS */
+.tags{ margin-top:15px; }
+
+.tag{
+    display:inline-block;
+    padding:6px 12px;
+    background:#0b0f19;
+    border:1px solid var(--border);
+    border-radius:6px;
+    font-size:11px;
+    color:var(--accent);
+    margin-right:6px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid var(--border);
+    margin-top:60px;
+    background:#0b0f19;
+}
+
+footer h3{ font-size:20px; }
+footer p{ color:var(--dim); font-size:13px; margin-top:5px; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .detail-grid{ grid-template-columns:1fr; }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">AR<span>.</span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.php">Contact</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<span class="section-tag">Portfolio Showcase</span>
+<h2 class="section-title">My Work & Case Studies</h2>
+
+<!-- IMS -->
+<div class="project-card">
+<div class="card-header">
+<div class="card-title">
+<i class="fas fa-server"></i>
+<h3>Enterprise IMS System</h3>
+</div>
+<i class="fas fa-chevron-down arrow"></i>
+</div>
+
+<div class="card-detail">
+<div class="detail-content">
+<div class="detail-grid">
+
+<div class="img-box">
+<img src="safcode.png">
+</div>
+
+<div>
+<span class="point">Project Overview</span>
+<p class="text">
+A complete Institute Management System designed for real educational institutes. It manages students, attendance, fee records, courses, teachers, and admin roles from a single dashboard. The system simulates real enterprise-level software used in institutions.
+</p>
+
+<span class="point">My Experience</span>
+<p class="text">
+This was my first full backend-level project where I understood how real systems work. I handled authentication, role-based permissions, and structured database relationships between multiple modules.
+</p>
+
+<span class="point">What I Learned</span>
+<p class="text">
+Learned real-world backend architecture, database normalization, secure login systems, and CRUD optimization.
+</p>
+
+<div class="tags">
+<span class="tag">PHP</span>
+<span class="tag">MySQL</span>
+<span class="tag">RBAC</span>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- STOCK SYSTEM (NEW) -->
+<div class="project-card">
+<div class="card-header">
+<div class="card-title">
+<i class="fas fa-boxes"></i>
+<h3>Stock Management Dashboard</h3>
+</div>
+<i class="fas fa-chevron-down arrow"></i>
+</div>
+
+<div class="card-detail">
+<div class="detail-content">
+<div class="detail-grid">
+
+<div class="img-box">
+<img src="stock.png">
+</div>
+
+<div>
+
+<span class="point">Project Overview</span>
+<p class="text">
+A complete inventory and stock management dashboard system built to track products, purchases, sales, and stock levels in real time. The UI is designed like an enterprise ERP system with analytics cards and structured workflow.
+</p>
+
+<span class="point">My Experience</span>
+<p class="text">
+In this project I focused on dashboard UI logic and data visualization structure. I created dynamic stats cards (total stock, sold items, pending orders) and designed workflow from product entry to stock deduction.
+</p>
+
+<span class="point">Challenges Faced</span>
+<p class="text">
+The hardest part was maintaining correct stock calculations after sales and updates. I solved this using structured database logic and validation rules to avoid negative stock or duplication errors.
+</p>
+
+<span class="point">What I Learned</span>
+<p class="text">
+Learned inventory logic, dashboard design systems, and real-time data handling in backend applications.
+</p>
+
+<div class="tags">
+<span class="tag">PHP</span>
+<span class="tag">MySQL</span>
+<span class="tag">Dashboard UI</span>
+<span class="tag">Logic System</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- iTech -->
+<div class="project-card">
+<div class="card-header">
+<div class="card-title">
+<i class="fas fa-laptop"></i>
+<h3>iTech Institute Website</h3>
+</div>
+<i class="fas fa-chevron-down arrow"></i>
+</div>
+
+<div class="card-detail">
+<div class="detail-content">
+<div class="detail-grid">
+
+<div class="img-box">
+<img src="itech.png">
+</div>
+
+<div>
+<span class="point">Project Overview</span>
+<p class="text">
+A modern institute website focused on courses, student information, and branding with responsive UI.
+</p>
+
+<span class="point">My Experience</span>
+<p class="text">
+Worked on frontend structure, layout design, and responsive behavior across devices.
+</p>
+
+<span class="point">What I Learned</span>
+<p class="text">
+Responsive design, UI structuring, and layout balancing.
+</p>
+
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MADRASAH -->
+<div class="project-card">
+<div class="card-header">
+<div class="card-title">
+<i class="fas fa-book"></i>
+<h3>Madrasah Management System</h3>
+</div>
+<i class="fas fa-chevron-down arrow"></i>
+</div>
+
+<div class="card-detail">
+<div class="detail-content">
+<div class="detail-grid">
+
+<div class="img-box">
+<img src="madrasah.png">
+</div>
+
+<div>
+<span class="point">Project Overview</span>
+<p class="text">
+Digital system to manage students, donations, and administrative records.
+</p>
+
+<span class="point">My Experience</span>
+<p class="text">
+Converted manual registers into digital database system with structured records.
+</p>
+
+<span class="point">What I Learned</span>
+<p class="text">
+Database structuring and workflow automation.
+</p>
+
+<div class="tags">
+<span class="tag">PHP</span>
+<span class="tag">Database</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- CAFE -->
+<div class="project-card">
+<div class="card-header">
+<div class="card-title">
+<i class="fas fa-mug-hot"></i>
+<h3>Urban Cafe Website</h3>
+</div>
+<i class="fas fa-chevron-down arrow"></i>
+</div>
+
+<div class="card-detail">
+<div class="detail-content">
+<div class="detail-grid">
+
+<div class="img-box">
+<img src="cafe.png">
+</div>
+
+
+<div>
+<span class="point">Project Overview</span>
+<p class="text">
+Modern cafe website with premium branding and smooth UI flow.
+</p>
+
+<span class="point">My Experience</span>
+<p class="text">
+Worked on design consistency and visual storytelling.
+</p>
+
+<span class="point">What I Learned</span>
+<p class="text">
+Branding psychology and UI structure.
+</p>
+
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PERFUME -->
+<div class="project-card">
+<div class="card-header">
+<div class="card-title">
+<i class="fas fa-spray-can-sparkles"></i>
+<h3>Luxury Perfume Brand Website</h3>
+</div>
+<i class="fas fa-chevron-down arrow"></i>
+</div>
+
+<div class="card-detail">
+<div class="detail-content">
+<div class="detail-grid">
+
+<div class="img-box">
+<img src="perfume.png">
+</div>
+
+<div>
+<span class="point">Project Overview</span>
+<p class="text">
+A modern luxury perfume brand website designed with premium UI aesthetics. The website focuses on elegant branding, smooth visuals, and product presentation to give a high-end commercial feel.
+</p>
+
+<span class="point">My Experience</span>
+<p class="text">
+In this project I focused on luxury UI design patterns, spacing, and visual hierarchy. I also worked on making the product feel premium through layout and typography.
+</p>
+
+<span class="point">What I Learned</span>
+<p class="text">
+Learned premium branding concepts, product-based UI design, and how to create emotional appeal through visuals.
+</p>
+
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">UI Design</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<h3>Abdul Rafay</h3>
+<p>Backend Developer | PHP • MySQL • System Design</p>
+<p>Pakistan</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+document.querySelectorAll('.project-card').forEach(card=>{
+    card.querySelector('.card-header').addEventListener('click',()=>{
+        card.classList.toggle('active');
+    });
+});
+</script>
+
+</body>
+</html>
